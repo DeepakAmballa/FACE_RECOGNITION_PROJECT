@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Capture Face</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; background:#e0ecf7; font-family:Segoe UI,sans-serif; display:flex; align-items:center; justify-content:center; flex-direction:column; height:100vh;">
+  <h2 style="color:#2a2f45; margin-bottom:20px;">📷 Capture Your Face</h2>
+  <video id="cam" autoplay playsinline style="width:500px; height:375px; background:#000; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.2);"></video>
+  <button onclick="snap()" style="margin-top:20px; padding:12px 24px; background:#007bff; color:#fff; font-weight:bold; border:none; border-radius:8px; cursor:pointer; transition:background 0.3s ease;">Take Picture</button>
+
+  <script>
+    const video = document.getElementById('cam');
+    navigator.mediaDevices.getUserMedia({video:true})
+      .then(s => { video.srcObject = s; })
+      .catch(() => alert('Camera access denied'));
+
+    async function snap() {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const img = canvas.toDataURL('image/jpeg');
+
+      const res = await fetch('/capture_face', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: img })
+      });
+
+      const j = await res.json();
+      alert(j.message);
+      if (j.success) window.location = '/';
+    }
+  </script>
+</body>
+</html>
+
+

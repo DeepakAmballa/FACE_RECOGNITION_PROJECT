@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .tab-button {
+      border-bottom: 2px solid transparent;
+      padding-bottom: 6px;
+    }
+    .tab-button.active {
+      border-color: #6366f1;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+  <header class="bg-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-xl font-semibold">Users Dashboard</h1>
+    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">Logout</a>
+  </header>
+
+  <main class="flex-1 flex">
+    <aside class="w-64 bg-white shadow-md p-6">
+      <div class="text-center">
+        <img src="/{{ user.image_path }}" alt="User Photo" class="w-32 h-32 rounded-full mx-auto border mb-4">
+        <h2 class="font-bold text-lg">{{ user.username }}</h2>
+        <p class="text-green-600">Active</p>
+      </div>
+      <nav class="mt-6">
+        <ul class="space-y-4 text-gray-700">
+          <li><a href="#" class="block hover:text-indigo-600">Profile</a></li>
+          <li><a href="#" class="block hover:text-indigo-600">Ongoing Tasks</a></li>
+          <li><a href="#" class="block hover:text-indigo-600">All Tasks</a></li>
+          <li><a href="#" class="block hover:text-indigo-600">Attendance</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="flex-1 p-8">
+      <div class="bg-white shadow rounded-lg p-6">
+        <h2 class="text-2xl font-semibold mb-6">Details</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-gray-600">Full Name</p>
+            <p class="font-semibold">{{ user.username }}</p>
+          </div>
+          <div>
+            <p class="text-gray-600">Age</p>
+            <p class="font-semibold">{{ user.age }}</p>
+          </div>
+          <div>
+            <p class="text-gray-600">Gender</p>
+            <p class="font-semibold">{{ user.gender }}</p>
+          </div>
+          <div>
+            <p class="text-gray-600">Email</p>
+            <p class="font-semibold">{{ user.email }}</p>
+          </div>
+          <div>
+            <p class="text-gray-600">Mobile</p>
+            <p class="font-semibold">{{ user.mobile }}</p>
+          </div>
+          <div class="mt-6 text-right">
+  <button onclick="toggleUpdate()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg transition font-semibold">Update Profile</button>
+</div>
+
+        </div>
+
+      <div id="updateSection" class="hidden mt-6 bg-gray-50 p-6 rounded-lg shadow-inner">
+  <h3 class="text-center text-xl font-semibold text-gray-800 mb-4">Edit Your Profile</h3>
+  <form action="/update_profile" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-gray-600">Age:</label>
+      <input name="age" value="{{ user.age }}" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500">
+    </div>
+    <div>
+      <label class="block text-gray-600">Gender:</label>
+      <input name="gender" value="{{ user.gender }}" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500">
+    </div>
+    <div>
+      <label class="block text-gray-600">Email:</label>
+      <input name="email" value="{{ user.email }}" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500">
+    </div>
+    <div>
+      <label class="block text-gray-600">Mobile:</label>
+      <input name="mobile" value="{{ user.mobile }}" class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500">
+    </div>
+    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-md transition font-semibold">Submit Update</button>
+  </form>
+</div>
+      </div>
+    </section>
+  </main>
+  <script>
+  function toggleUpdate() {
+    const section = document.getElementById('updateSection');
+    section.classList.toggle('hidden');
+  }
+</script>
+</body>
+</html>

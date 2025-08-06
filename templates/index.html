@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Facial ID Login System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    @keyframes scan {
+      0% { transform: translateY(-30px); opacity: 0.4; }
+      50% { transform: translateY(30px); opacity: 0.8; }
+      100% { transform: translateY(-30px); opacity: 0.4; }
+    }
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.6; }
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    .face-scan { animation: scan 2s infinite ease-in-out; }
+    .animated-image { animation: pulse 3s infinite ease-in-out; }
+    .rotating-frame { animation: rotate 10s linear infinite; }
+    .blink-title { animation: blink 1.5s infinite; }
+    .bg-face-pattern {
+      background-repeat: repeat;
+      background-size: 40px;
+    }
+    .header-gradient {
+      background: linear-gradient(90deg, #4f46e5, #ec4899);
+    }
+    .footer-gradient {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+    .quote-box {
+      background: linear-gradient(to right, #06b6d4, #8b5cf6);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-indigo-700 to-purple-700 bg-face-pattern text-white">
+
+  <!-- Header -->
+  <header class="header-gradient shadow-md sticky top-0 z-10">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold text-white blink-title">Facial ID Login System</h1>
+      <div class="space-x-6">
+        <button onclick="scrollToTop()" class="text-white hover:text-pink-200 transition font-medium">Home</button>
+        <a href="#about" class="text-white hover:text-pink-200 transition font-medium">About</a>
+        <button onclick="show('signup')" class="text-white hover:text-pink-200 transition font-medium">Register</button>
+        <button onclick="show('login')" class="text-white hover:text-pink-200 transition font-medium">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto flex-grow px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+    <!-- Quotes on Left -->
+    <div class="flex flex-col justify-center space-y-6 col-span-1">
+      <div class="quote-box">💬 Unlock a secure future with the power of Face ID.</div>
+      <div class="quote-box">🛡 Seamless security at your fingertips with Face ID.</div>
+    </div>
+
+    <!-- Animation Center -->
+    <div class="col-span-1 flex justify-center items-center">
+      <svg class="w-64 h-64 animated-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+        <rect x="15" y="15" width="70" height="70" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6" class="rotating-frame"/>
+        <circle cx="50" cy="50" r="25" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+        <path d="M35 45 C35 40, 45 40, 45 45" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+        <path d="M65 45 C65 40, 75 40, 75 45" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
+        <circle cx="50" cy="65" r="5" fill="#ffffff" opacity="0.7"/>
+        <rect x="20" y="10" width="60" height="80" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4" class="face-scan"/>
+      </svg>
+    </div>
+
+    <!-- Forms Right -->
+    <div class="col-span-1">
+      <!-- Sign Up -->
+      <div id="signup" class="hidden bg-white text-gray-800 p-6 rounded-lg shadow-xl space-y-4">
+        <h2 class="text-2xl font-bold text-indigo-600">Register</h2>
+        <form id="signupForm" class="space-y-3">
+          <input name="username" placeholder="Username" required class transparent;border-color: transparent;"="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <input type="number" name="age" placeholder="Age" required class="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <input name="gender" placeholder="Gender" required class="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <input name="mobile" placeholder="Mobile" required class="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <input type="email" name="email" placeholder="Email" required class="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <input type="password" name="password" placeholder="Password" required class="w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500">
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-md transition font-semibold">Submit & Capture Face</button>
+        </form>
+      </div>
+
+      <!-- Sign In -->
+      <div id="login" class="hidden bg-white text-gray-800 p-6 rounded-lg shadow-xl">
+        <h2 class="text-2xl font-bold text-green-600 mb-4">Sign In</h2>
+        <button onclick="openVerify()" class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-md font-semibold">Login with Face ID</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-gradient text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="flex items-center">
+          <p class="text-sm">© 2025 Facial ID Login System. All rights reserved.</p>
+        </div>
+        <div>
+          <button onclick="toggleContactForm()" class="w-full md:w-auto p-3 bg-white text-indigo-600 rounded-lg hover:bg-gray-100 transition font-semibold">Contact Us</button>
+          <div id="contactForm" class="hidden mt-4 space-y-4">
+            <input type="text" placeholder="Name" class="w-full p-3 bg-white bg-opacity-10 border border-white rounded-lg text-white">
+            <input type="email" placeholder="Email" class="w-full p-3 bg-white bg-opacity-10 border border-white rounded-lg text-white">
+            <textarea placeholder="Message" class="w-full p-3 bg-white bg-opacity-10 border border-white rounded-lg text-white" rows="4"></textarea>
+            <button type="button" class="w-full p-3 bg-white text-indigo-600 rounded-lg hover:bg-gray-100 transition font-semibold">Send Message</button>
+          </div>
+        </div>
+        <div class="flex justify-center space-x-4">
+          <a href="#" class="text-white hover:text-pink-300 transition" title="Instagram">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.326 3.608 1.301.975.975 1.24 2.242 1.301 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.326 2.633-1.301 3.608-.975.975-2.242 1.24-3.608 1.301-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.326-3.608-1.301-.975-.975-1.24-2.242-1.301-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.326-2.633 1.301-3.608.975-.975 2.242-1.24 3.608-1.301 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.524.069-2.978.373-4.12 1.514-1.141 1.141-1.445 2.596-1.514 4.12-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.069 1.524.373 2.978 1.514 4.12 1.141 1.141 2.596 1.445 4.12 1.514 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.524-.069 2.978-.373 4.12-1.514 1.141-1.141 1.445-2.596 1.514-4.12.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.069-1.524-.373-2.978-1.514-4.12-1.141-1.141-2.596-1.445-4.12-1.514-1.28-.058-1.688-.072-4.947-.072z"/>
+              <path d="M12 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8z"/>
+              <circle cx="18.406" cy="5.594" r="1.44"/>
+            </svg>
+          </a>
+          <a href="#" class="text-white hover:text-blue-300 transition" title="LinkedIn">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM8.34 17H6.17V10h2.17v7zM7.25 8.83c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10.58 8.17h-2.17V13.5c0-.83-.3-1.4-1.05-1.4-.57 0-1 .38-1.17.8-.06.15-.08.36-.08.57v4.03h-2.17s.03-6.55 0-7.23h2.17v1.02c.29-.45.81-1.1 1.97-1.1 1.44 0 2.52.93 2.52 2.93v4.38z"/>
+            </svg>
+          </a>
+          <a href="#" class="text-white hover:text-blue-500 transition" title="Facebook">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.49v-1.73c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.564 9.564 0 0112 6.8c.85.004 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.67.94.67 1.9v2.81c0 .27.16.59.67.49C19.13 20.17 22 16.42 22 12c0-5.52-4.48-10-10-10z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function show(section) {
+      ['signup', 'login'].forEach(id => {
+        document.getElementById(id).style.display = (section === id) ? 'block' : 'none';
+      });
+    }
+
+    function toggleContactForm() {
+      const form = document.getElementById('contactForm');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const res = await fetch('/register', { method: 'POST', body: data });
+      const result = await res.json();
+      alert(result.message);
+      if (result.success) window.location = '/camera_capture';
+    });
+
+    function openVerify() {
+      window.location = '/camera_verify';
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html> 

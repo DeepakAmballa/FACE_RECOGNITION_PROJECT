@@ -1,0 +1,24 @@
+
+<!-- admin_update_user.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update User - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 py-10 px-6">
+  <div class="max-w-xl mx-auto bg-white rounded-xl shadow-md p-8">
+    <h2 class="text-2xl font-bold text-center text-indigo-600 mb-6">Update User Profile</h2>
+    <form method="POST" class="space-y-4">
+      <input name="username" value="{{ user.username }}" placeholder="Username" required class="w-full p-3 border rounded-lg">
+      <input name="age" value="{{ user.age }}" placeholder="Age" required class="w-full p-3 border rounded-lg">
+      <input name="gender" value="{{ user.gender }}" placeholder="Gender" required class="w-full p-3 border rounded-lg">
+      <input name="email" value="{{ user.email }}" placeholder="Email" required class="w-full p-3 border rounded-lg">
+      <input name="mobile" value="{{ user.mobile }}" placeholder="Mobile" required class="w-full p-3 border rounded-lg">
+      <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-lg">Update</button>
+      <a href="/admin_dashboard" class="block text-center mt-4 text-indigo-600 hover:underline">Back to Dashboard</a>
+    </form>
+  </div>
+</body>
+</html>
